@@ -16,7 +16,9 @@ func (s Square) Area() int { return s.Side * s.Side }
 func main() {
 	var s Shape
 	s = Rect{3, 4}
+	fmt.Printf("(%v, %T)\n", s, s)
 	fmt.Println(s.Area())
 	s = Square{5}
+	fmt.Printf("(%v, %T)\n", s, s)
 	fmt.Println(s.Area())
 }
