@@ -6,13 +6,13 @@ type NegativeError struct {
 	Value int
 }
 
-func (e NegativeError) Error() string {
+func (e *NegativeError) Error() string {
 	return fmt.Sprintf("negative number: %v", e.Value)
 }
 
 func check(n int) error {
 	if n < 0 {
-		return NegativeError{n}
+		return &NegativeError{n}
 	}
 	return nil
 }
