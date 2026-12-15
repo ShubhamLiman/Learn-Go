@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"sync"
-	"time"
 )
 
 var wg sync.WaitGroup
@@ -18,9 +17,6 @@ type Fetcher interface {
 // Crawl uses fetcher to recursively crawl
 // pages starting with url, to a maximum of depth.
 func Crawl(url string, depth int, fetcher Fetcher) {
-	// TODO: Fetch URLs in parallel.
-	// TODO: Don't fetch the same URL twice.
-	// This implementation doesn't do either:
 	if depth <= 0 {
 		return
 	}
@@ -58,11 +54,7 @@ type fakeResult struct {
 }
 
 func (f fakeFetcher) Fetch(url string) (string, []string, error) {
-	if url == "https://golang.org/cmd/" {
-		time.Sleep(50 * time.Millisecond) // a slow page
-	} else {
-		time.Sleep(10 * time.Millisecond)
-	}
+
 	if res, ok := f[url]; ok {
 		return res.body, res.urls, nil
 	}
