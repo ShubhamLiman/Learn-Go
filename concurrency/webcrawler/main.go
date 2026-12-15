@@ -2,7 +2,12 @@ package main
 
 import (
 	"fmt"
+	"sync"
+	"time"
 )
+
+var wg sync.WaitGroup
+var mu sync.Mutex
 
 type Fetcher interface {
 	// Fetch returns the body of URL and
@@ -19,11 +24,14 @@ func Crawl(url string, depth int, fetcher Fetcher) {
 	if depth <= 0 {
 		return
 	}
+	mu.Lock()
 	if visited[url] {
+		mu.Unlock()
 		return
 	}
-	body, urls, err := fetcher.Fetch(url)
 	visited[url] = true
+	mu.Unlock()
+	body, urls, err := fetcher.Fetch(url)
 	if err != nil {
 		fmt.Println(err)
 		return
@@ -31,13 +39,14 @@ func Crawl(url string, depth int, fetcher Fetcher) {
 	fmt.Printf("found: %s %q\n", url, body)
 
 	for _, u := range urls {
-		Crawl(u, depth-1, fetcher)
+		wg.Go(func() { Crawl(u, depth-1, fetcher) })
 	}
 
 }
 
 func main() {
 	Crawl("https://golang.org/", 4, fetcher)
+	wg.Wait()
 }
 
 // fakeFetcher is Fetcher that returns canned results.
@@ -49,6 +58,11 @@ type fakeResult struct {
 }
 
 func (f fakeFetcher) Fetch(url string) (string, []string, error) {
+	if url == "https://golang.org/cmd/" {
+		time.Sleep(50 * time.Millisecond) // a slow page
+	} else {
+		time.Sleep(10 * time.Millisecond)
+	}
 	if res, ok := f[url]; ok {
 		return res.body, res.urls, nil
 	}
