@@ -2,10 +2,13 @@ package main
 
 import "fmt"
 
-func Hello() string {
-	return "Hello, world"
+func Hello(name string) string {
+
+	const englishHelloPrefix = "Hello, "
+
+	return englishHelloPrefix + name
 }
 
 func main() {
-	fmt.Println(Hello())
+	fmt.Println(Hello("Chris"))
 }
