@@ -1,0 +1,3 @@
+module example/lgwt
+
+go 1.27.4
