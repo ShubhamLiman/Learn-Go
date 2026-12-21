@@ -13,23 +13,26 @@ func TestPerimeter(t *testing.T) {
 }
 
 func TestArea(t *testing.T) {
+
+	checkArea := func(t testing.TB, shape Shape, want float64) {
+		t.Helper()
+		if shape.Area() != want {
+			t.Errorf("want:%g, got:%g", want, shape.Area())
+		}
+	}
+
+	var s Shape
 	t.Run("Test area of rectangle", func(t *testing.T) {
-		rect := Rectangle{12.0, 6.0}
-		got := Area(rect)
+		s = Rectangle{12.0, 6.0}
 		want := 72.0
 
-		if got != want {
-			t.Errorf("want:%g, got:%g", want, got)
-		}
+		checkArea(t, s, want)
 	})
 
 	t.Run("Test area of circle", func(t *testing.T) {
-		circle := Circle{10}
-		got := Area(circle)
+		s = Circle{10}
 		want := 314.1592653589793
 
-		if got != want {
-			t.Errorf("want:%g, got:%g", want, got)
-		}
+		checkArea(t, s, want)
 	})
 }
