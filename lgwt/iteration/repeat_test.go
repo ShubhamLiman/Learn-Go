@@ -3,15 +3,36 @@ package iteration
 import "testing"
 
 func TestRepeat(t *testing.T) {
-	repeat := Repeat("a")
-	expected := "aaaaa"
+	t.Run("Repeat a 5 times", func(t *testing.T) {
+		repeat := Repeat("a", 5)
+		expected := "aaaaa"
 
-	if repeat != expected {
-		t.Errorf("expected %q but got %q", expected, repeat)
-	}
+		assertCorrectMessage(t, repeat, expected)
+	})
+
+	t.Run("Repeat b 4 times", func(t *testing.T) {
+		repeat := Repeat("b", 4)
+		expected := "bbbb"
+
+		assertCorrectMessage(t, repeat, expected)
+	})
+
+	t.Run("Repeat c 0 times", func(t *testing.T) {
+		repeat := Repeat("c", 0)
+		expected := ""
+
+		assertCorrectMessage(t, repeat, expected)
+	})
 }
 func BenchmarkRepeat(b *testing.B) {
 	for b.Loop() {
-		Repeat("a")
+		Repeat("a", 5)
+	}
+}
+
+func assertCorrectMessage(t testing.TB, repeat, expected string) {
+	t.Helper()
+	if repeat != expected {
+		t.Errorf("expected %q but got %q", expected, repeat)
 	}
 }
