@@ -1,6 +1,9 @@
 package iteration
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+)
 
 func TestRepeat(t *testing.T) {
 	t.Run("Repeat a 5 times", func(t *testing.T) {
@@ -35,4 +38,10 @@ func assertCorrectMessage(t testing.TB, repeat, expected string) {
 	if repeat != expected {
 		t.Errorf("expected %q but got %q", expected, repeat)
 	}
+}
+
+func ExampleRepeat() {
+	repeat := Repeat("d", 10)
+	fmt.Println(repeat)
+	//output: dddddddddd
 }
