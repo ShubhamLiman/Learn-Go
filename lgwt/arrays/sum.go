@@ -7,3 +7,12 @@ func Sum(number []int) int {
 	}
 	return sum
 }
+
+func SumAll(numbersToSum ...[]int) []int {
+
+	var sums []int
+	for _, v := range numbersToSum {
+		sums = append(sums, Sum(v))
+	}
+	return sums
+}
