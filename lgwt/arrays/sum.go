@@ -1,6 +1,6 @@
 package arrays
 
-func Sum(number [5]int) int {
+func Sum(number []int) int {
 	sum := 0
 	for _, v := range number {
 		sum += v
