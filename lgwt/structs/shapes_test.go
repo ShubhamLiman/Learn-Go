@@ -14,25 +14,26 @@ func TestPerimeter(t *testing.T) {
 
 func TestArea(t *testing.T) {
 
+	areaTests := []struct {
+		name    string
+		shape   Shape
+		hasArea float64
+	}{
+		{name: "Rectangle", shape: Rectangle{Width: 12, Height: 6}, hasArea: 72.0},
+		{name: "Circle", shape: Circle{Radius: 10}, hasArea: 314.1592653589793},
+		{name: "Triangle", shape: Triangle{Base: 12, Height: 6}, hasArea: 36.0},
+	}
+
 	checkArea := func(t testing.TB, shape Shape, want float64) {
 		t.Helper()
 		if shape.Area() != want {
-			t.Errorf("want:%g, got:%g", want, shape.Area())
+			t.Errorf("%#v got %g want %g", shape, shape.Area(), want)
 		}
 	}
 
-	var s Shape
-	t.Run("Test area of rectangle", func(t *testing.T) {
-		s = Rectangle{12.0, 6.0}
-		want := 72.0
-
-		checkArea(t, s, want)
-	})
-
-	t.Run("Test area of circle", func(t *testing.T) {
-		s = Circle{10}
-		want := 314.1592653589793
-
-		checkArea(t, s, want)
-	})
+	for _, tt := range areaTests {
+		t.Run(tt.name, func(t *testing.T) {
+			checkArea(t, tt.shape, tt.hasArea)
+		})
+	}
 }
