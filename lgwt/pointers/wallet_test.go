@@ -7,11 +7,11 @@ import (
 func TestWallet(t *testing.T) {
 	wallet := Wallet{}
 
-	wallet.Deposit(10)
+	wallet.Deposit(Bitcoin(10))
 	balance := wallet.Balance()
-	want := 10
+	want := Bitcoin(9)
 
 	if balance != want {
-		t.Errorf("expected '%d' but got '%d'", want, balance)
+		t.Errorf("expected %s but got %s", want, balance)
 	}
 }
