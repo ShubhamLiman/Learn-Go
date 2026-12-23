@@ -33,4 +33,17 @@ func TestWallet(t *testing.T) {
 		assertBalance(t, wallet, want)
 
 	})
+
+	t.Run("withdraw insufficient funds", func(t *testing.T) {
+		wallet := Wallet{balance: Bitcoin(20)}
+		err := wallet.Withdraw(Bitcoin(100))
+
+		want := Bitcoin(20)
+		assertBalance(t, wallet, want)
+
+		if err == nil {
+			t.Error("wanted an error but didn't get one")
+		}
+
+	})
 }

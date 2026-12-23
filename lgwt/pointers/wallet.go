@@ -1,6 +1,9 @@
 package pointers
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
 type Wallet struct {
 	balance Bitcoin
@@ -18,8 +21,12 @@ func (w *Wallet) Deposit(amount Bitcoin) {
 
 }
 
-func (w *Wallet) Withdraw(amount Bitcoin) {
-	w.balance -= amount
+func (w *Wallet) Withdraw(amount Bitcoin) error {
+	if w.balance >= amount {
+		w.balance -= amount
+		return nil
+	}
+	return errors.New("cannot withdraw, insufficient funds")
 }
 
 func (w *Wallet) Balance() Bitcoin {
