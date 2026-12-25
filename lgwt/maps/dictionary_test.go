@@ -34,3 +34,18 @@ func TestSearch(t *testing.T) {
 		assertError(t, err, ErrNotFound)
 	})
 }
+
+func TestAdd(t *testing.T) {
+	word := "test"
+
+	dictionary := Dictionary{}
+	dictionary.Add(word, "this is just a test")
+	got, err := dictionary.Search(word)
+	want := "this is just a test"
+
+	if err != nil {
+		t.Fatal("should find added word:", err)
+	}
+	assertStrings(t, got, word, want)
+
+}
