@@ -18,6 +18,13 @@ func assertError(t *testing.T, got, want error) {
 		t.Errorf("wanted %q but got %q", want.Error(), got.Error())
 	}
 }
+
+func assertNoError(t testing.TB, got error) {
+	t.Helper()
+	if got != nil {
+		t.Fatalf("got an error %q but didn't want one", got.Error())
+	}
+}
 func TestSearch(t *testing.T) {
 	dictionary := Dictionary{"test": "this is just a test"}
 
@@ -36,16 +43,27 @@ func TestSearch(t *testing.T) {
 }
 
 func TestAdd(t *testing.T) {
-	word := "test"
 
-	dictionary := Dictionary{}
-	dictionary.Add(word, "this is just a test")
-	got, err := dictionary.Search(word)
-	want := "this is just a test"
+	t.Run("new word", func(t *testing.T) {
+		dictionary := Dictionary{}
+		word := "test"
+		addErr := dictionary.Add(word, "this is just a test")
+		assertNoError(t, addErr)
+		got, err := dictionary.Search(word)
+		want := "this is just a test"
 
-	if err != nil {
-		t.Fatal("should find added word:", err)
-	}
-	assertStrings(t, got, word, want)
+		if err != nil {
+			t.Fatal("should find added word:", err)
+		}
+		assertStrings(t, got, word, want)
+	})
+
+	t.Run("existing word", func(t *testing.T) {
+		dictionary := Dictionary{"test": "this is just a test"}
+		word := "test"
+		addErr := dictionary.Add(word, "something else")
+
+		assertError(t, addErr, ErrWordExists)
+	})
 
 }
