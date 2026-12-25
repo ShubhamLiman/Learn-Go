@@ -67,3 +67,30 @@ func TestAdd(t *testing.T) {
 	})
 
 }
+
+func TestUpdate(t *testing.T) {
+	t.Run("existing word", func(t *testing.T) {
+		dictionary := Dictionary{"test": "this is just a test"}
+		word := "test"
+		defination := "something else"
+		err := dictionary.Update(word, defination)
+		got, err1 := dictionary.Search(word)
+		assertNoError(t, err1)
+		assertStrings(t, got, word, defination)
+
+		if err != nil {
+			t.Fatal("should find word:", err)
+		}
+
+	})
+
+	t.Run("Non existing word", func(t *testing.T) {
+		dictionary := Dictionary{"test": "this is just a test"}
+		word := "apple"
+		err := dictionary.Update(word, "steve jobs")
+		assertError(t, err, ErrWordDoesNotExist)
+		_, err1 := dictionary.Search(word)
+		assertError(t, err1, ErrNotFound)
+
+	})
+}
