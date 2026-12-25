@@ -11,6 +11,15 @@ func assertBalance(t testing.TB, wallet Wallet, want Bitcoin) {
 		t.Errorf("expected %s but got %s", want, balance)
 	}
 }
+func assertError(t testing.TB, got error, want error) {
+	t.Helper()
+	if got == nil {
+		t.Fatalf("wanted an error but didn't get one")
+	}
+	if got != want {
+		t.Errorf("wanted %q but got %q", want.Error(), got.Error())
+	}
+}
 func TestWallet(t *testing.T) {
 
 	t.Run("Deposit into wallet", func(t *testing.T) {
@@ -41,9 +50,8 @@ func TestWallet(t *testing.T) {
 		want := Bitcoin(20)
 		assertBalance(t, wallet, want)
 
-		if err == nil {
-			t.Error("wanted an error but didn't get one")
-		}
+		assertError(t, err, ErrInsufficientFunds)
 
 	})
+
 }

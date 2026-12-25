@@ -5,6 +5,8 @@ import (
 	"fmt"
 )
 
+var ErrInsufficientFunds = errors.New("cannot withdraw, insufficient funds")
+
 type Wallet struct {
 	balance Bitcoin
 }
@@ -26,7 +28,7 @@ func (w *Wallet) Withdraw(amount Bitcoin) error {
 		w.balance -= amount
 		return nil
 	}
-	return errors.New("cannot withdraw, insufficient funds")
+	return ErrInsufficientFunds
 }
 
 func (w *Wallet) Balance() Bitcoin {
