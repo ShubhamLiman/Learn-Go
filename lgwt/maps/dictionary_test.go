@@ -3,11 +3,9 @@ package maps
 import "testing"
 
 func TestSearch(t *testing.T) {
-	var dictionary = map[string]string{
-		"test": "this is just a test",
-	}
+	dictionary := Dictionary{"test": "this is just a test"}
 	word := "test"
-	got := Search(dictionary, word)
+	got := dictionary.Search(word)
 	want := "this is just a test"
 
 	if got != want {
