@@ -94,3 +94,15 @@ func TestUpdate(t *testing.T) {
 
 	})
 }
+
+func TestDelete(t *testing.T) {
+	t.Run("existing word", func(t *testing.T) {
+		dictionary := Dictionary{"test": "this is just a test"}
+		word := "test"
+		errdel := dictionary.Delete(word)
+		assertNoError(t, errdel)
+		_, errserch := dictionary.Search(word)
+		assertError(t, errserch, ErrNotFound)
+
+	})
+}
