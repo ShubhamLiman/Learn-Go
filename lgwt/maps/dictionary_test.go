@@ -105,4 +105,11 @@ func TestDelete(t *testing.T) {
 		assertError(t, errserch, ErrNotFound)
 
 	})
+
+	t.Run("non-existing word", func(t *testing.T) {
+		dictionary := Dictionary{"test": "this is just a test"}
+		word := "apple"
+		errdel := dictionary.Delete(word)
+		assertError(t, errdel, ErrWordDoesNotExist)
+	})
 }
