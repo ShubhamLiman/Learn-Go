@@ -16,6 +16,13 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-
-	fmt.Println(string(data))
+	counts := Count(string(data))
+	fmt.Println("lines:", counts.Lines)
+	fmt.Println("words:", counts.Words)
+	fmt.Println("chars:", counts.Chars)
+	wordCount := TopWords(string(data), 5)
+	fmt.Println("top words:")
+	for _, v := range wordCount {
+		fmt.Printf("  %s %d\n", v.Word, v.Count)
+	}
 }
